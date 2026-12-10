@@ -1,0 +1,1662 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Temukan hunian modern di Cluster The Blossom Depok. Pilihan rumah dengan desain modern, fasilitas lengkap, dan lokasi strategis di Mampang, Depok.">
+    <meta name="theme-color" content="#fafaf9">
+    <title>PG Properti Group - The Blossom Depok</title>
+
+    <style>
+        :root {
+            --ink: #1c1917;
+            --muted: #57534e;
+            --line: #d6d3d1;
+            --paper: #fafaf9;
+            --white: #ffffff;
+            --accent: #0f766e;
+            --accent-soft: #ccfbf1;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+            color: var(--ink);
+            background: var(--paper);
+            line-height: 1.65;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 4px;
+        }
+
+        .bungkus {
+            width: min(1120px, calc(100% - 40px));
+            margin-inline: auto;
+        }
+
+        .lewati-link {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            z-index: 999;
+            padding: 10px 14px;
+            background: var(--ink);
+            color: var(--white);
+        }
+
+        .lewati-link:focus {
+            left: 12px;
+            top: 12px;
+        }
+
+        /* NAVBAR */
+
+        .kepala-web {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(250, 250, 249, 0.96);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(8px);
+        }
+
+        .isi-kepala {
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .logo-mark {
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--ink);
+            display: grid;
+            place-items: center;
+            font-family: Georgia, serif;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .logo-teks strong {
+            display: block;
+            font-size: 15px;
+        }
+
+        .logo-teks small {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .menu-atas {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            font-size: 13px;
+        }
+
+        .menu-atas a {
+            text-decoration: none;
+            color: var(--muted);
+            padding: 6px 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .menu-atas a:hover {
+            color: var(--ink);
+            border-color: var(--accent);
+        }
+
+        .tombol-kanan {
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 14px;
+            border: 1px solid var(--ink);
+            background: var(--ink);
+            color: var(--white);
+            white-space: nowrap;
+        }
+
+        .tombol-menu {
+            display: none;
+            width: 42px;
+            height: 42px;
+            padding: 9px;
+            border: 1px solid var(--line);
+            background: var(--white);
+            color: var(--ink);
+            cursor: pointer;
+        }
+
+        .garis-menu {
+            display: block;
+            width: 20px;
+            height: 2px;
+            margin: 4px auto;
+            background: currentColor;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .tombol-menu[aria-expanded="true"] .garis-menu:first-child {
+            transform: translateY(6px) rotate(45deg);
+        }
+
+        .tombol-menu[aria-expanded="true"] .garis-menu:nth-child(2) {
+            opacity: 0;
+        }
+
+        .tombol-menu[aria-expanded="true"] .garis-menu:last-child {
+            transform: translateY(-6px) rotate(-45deg);
+        }
+
+        /* TOMBOL */
+
+        .baris-tombol {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .tombol {
+            display: inline-block;
+            padding: 12px 18px;
+            border: 1px solid var(--ink);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            border-radius: 2px;
+            transition: 0.2s;
+        }
+
+        .tombol-utama {
+            background: var(--ink);
+            color: var(--white);
+        }
+
+        .tombol-utama:hover {
+            background: #292524;
+        }
+
+        .tombol-kedua {
+            background: transparent;
+            color: var(--ink);
+        }
+
+        .tombol-kedua:hover {
+            background: var(--white);
+        }
+
+        /* HERO */
+
+        .bagian-atas {
+            padding: 0;
+        }
+
+        .banner-utama {
+            position: relative;
+            width: 100%;
+            min-height: 620px;
+            display: flex;
+            align-items: center;
+            padding: 80px max(40px, calc((100% - 1120px) / 2));
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(15, 23, 22, 0.88) 0%,
+                    rgba(15, 23, 22, 0.68) 45%,
+                    rgba(15, 23, 22, 0.12) 100%
+                ),
+                url("bg.png") center / cover no-repeat;
+            border-radius: 0;
+        }
+
+        .banner-utama > div {
+            position: relative;
+            z-index: 1;
+            max-width: 620px;
+        }
+
+        .banner-utama .teks-kecil {
+            color: #99f6e4;
+        }
+
+        .banner-utama h1 {
+            color: #ffffff;
+            font-size: clamp(38px, 5vw, 64px);
+        }
+
+        .banner-utama .deskripsi-utama {
+            color: #e7e5e4;
+        }
+
+        .banner-utama .catatan-atas {
+            color: #d6d3d1;
+        }
+
+        .banner-utama .tombol-utama {
+            background: #ffffff;
+            color: var(--ink);
+            border-color: #ffffff;
+        }
+
+        .banner-utama .tombol-utama:hover {
+            background: #e7e5e4;
+        }
+
+        .banner-utama .tombol-kedua {
+            color: #ffffff;
+            border-color: #ffffff;
+        }
+
+        .banner-utama .tombol-kedua:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .foto-utama {
+            display: none;
+        }
+
+        .teks-kecil {
+            margin: 0 0 12px;
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0 0 18px;
+            font-family: Georgia, serif;
+            font-size: clamp(36px, 5vw, 58px);
+            line-height: 1.08;
+        }
+
+        .deskripsi-utama {
+            margin: 0 0 24px;
+            max-width: 58ch;
+            color: var(--muted);
+            font-size: 18px;
+        }
+
+        .catatan-atas {
+            margin: 16px 0 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .foto-utama {
+            margin: 0;
+            padding: 10px;
+            background: var(--white);
+        }
+
+        .foto-utama img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            background: #e7e5e4;
+        }
+
+        .keterangan-foto {
+            padding: 10px 2px 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* INFORMASI SINGKAT */
+
+        .daftar-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .kartu-info {
+            padding: 22px;
+            background: var(--white);
+        }
+
+        .kartu-info span {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .kartu-info h3 {
+            margin: 0 0 6px;
+            font-size: 17px;
+        }
+
+        .kartu-info p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* BAGIAN UMUM */
+
+        .bagian {
+            padding: 64px 0;
+        }
+
+        .judul-bagian {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 24px;
+            margin-bottom: 28px;
+        }
+
+        .judul-bagian h2 {
+            margin: 0;
+            font-family: Georgia, serif;
+            font-size: clamp(26px, 3.5vw, 36px);
+            line-height: 1.15;
+        }
+
+        .judul-bagian p {
+            margin: 0;
+            max-width: 48ch;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        /* FASILITAS */
+
+        .daftar-fasilitas {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0 48px;
+        }
+
+        .kotak-fasilitas {
+            padding: 18px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .kotak-fasilitas h3 {
+            margin: 0 0 4px;
+            font-size: 16px;
+        }
+
+        .kotak-fasilitas p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* GALERI */
+
+        .daftar-galeri {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            gap: 16px;
+        }
+
+        .foto-galeri {
+            margin: 0;
+            background: var(--white);
+        }
+
+        .foto-galeri img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            background: #e7e5e4;
+        }
+
+        .foto-galeri figcaption {
+            padding: 12px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* TIPE RUMAH */
+
+        .daftar-tipe {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .kartu-tipe {
+            background: var(--white);
+            overflow: hidden;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+
+        .kartu-tipe:hover {
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+            transform: translateY(-3px);
+        }
+
+        .foto-tipe {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            background: #e7e5e4;
+        }
+
+        .isi-tipe {
+            padding: 20px;
+        }
+
+        .isi-tipe h3 {
+            margin: 0 0 4px;
+            font-family: Georgia, serif;
+            font-size: 23px;
+        }
+
+        .ukuran-tipe {
+            margin: 0 0 14px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .harga-tipe {
+            margin: 0 0 14px;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .detail-tipe {
+            margin: 0;
+            padding-top: 12px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .status-tipe {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 3px 8px;
+            background: var(--accent-soft);
+            color: #115e59;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .catatan-tabel {
+            margin: 20px 0 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* KEUNGGULAN */
+
+        .daftar-kartu {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .kartu-item {
+            padding: 22px;
+            background: var(--white);
+        }
+
+        .kartu-item h3 {
+            margin: 0 0 6px;
+            font-size: 17px;
+        }
+
+        .kartu-item p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* SPESIFIKASI */
+
+        .daftar-spek {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0 48px;
+        }
+
+        .spek-item {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 16px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .spek-item dt {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .spek-item dd {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* LOKASI */
+
+        .lokasi {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .peta-lokasi {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            border: 0;
+            background: #e7e5e4;
+        }
+
+        .lokasi-teks h2 {
+            margin: 0 0 12px;
+            font-family: Georgia, serif;
+            font-size: clamp(26px, 3.5vw, 36px);
+            line-height: 1.2;
+        }
+
+        .lokasi-teks p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        /* FAQ */
+
+        .daftar-faq {
+            max-width: 850px;
+        }
+
+        .faq-item {
+            padding: 18px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .faq-item h3 {
+            margin: 0 0 6px;
+            font-size: 16px;
+        }
+
+        .faq-item p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* PROMO */
+
+        .kotak-promo {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 28px;
+            padding: 32px;
+            background: #e8f1ed;
+            border-radius: 8px;
+        }
+
+        .kotak-promo h2 {
+            margin: 0 0 10px;
+            font-family: Georgia, serif;
+            font-size: clamp(24px, 3vw, 32px);
+            line-height: 1.2;
+        }
+
+        .kotak-promo p {
+            margin: 0 0 20px;
+            color: var(--muted);
+            max-width: 58ch;
+        }
+
+        .detail-kantor {
+            padding-left: 24px;
+        }
+
+        .detail-kantor h3 {
+            margin: 0 0 8px;
+            font-size: 15px;
+        }
+
+        .detail-kantor p {
+            margin: 0 0 12px;
+            font-size: 14px;
+        }
+
+        .detail-kantor a {
+            color: var(--accent);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .detail-kantor a:hover {
+            text-decoration: underline;
+        }
+
+        /* FOOTER */
+
+        .bawah-web {
+            padding: 36px 0;
+            color: var(--muted);
+            font-size: 13px;
+            border-top: 1px solid var(--line);
+        }
+
+        .isi-footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .isi-footer strong {
+            color: var(--ink);
+        }
+
+        .isi-footer p {
+            margin: 6px 0 0;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 860px) {
+            .banner-utama,
+            .kotak-promo,
+            .lokasi {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-kantor {
+                padding: 20px 0 0;
+            }
+
+            .daftar-kartu {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .isi-kepala {
+                gap: 14px;
+            }
+
+            .menu-atas {
+                gap: 12px;
+            }
+
+            .daftar-galeri {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .foto-galeri:first-child {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .isi-kepala {
+                position: relative;
+                min-height: 68px;
+            }
+
+            .tombol-menu {
+                display: block;
+                margin-left: auto;
+            }
+
+            .tombol-kanan {
+                display: none;
+            }
+
+            .menu-atas {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                gap: 0;
+                padding: 8px 20px 16px;
+                background: var(--paper);
+                box-shadow: 0 8px 12px rgba(0, 0, 0, 0.06);
+            }
+
+            .menu-atas.aktif {
+                display: flex;
+            }
+
+            .menu-atas li a {
+                display: block;
+                padding: 11px 0;
+            }
+
+            .judul-bagian {
+                display: block;
+            }
+
+            .judul-bagian p {
+                margin-top: 8px;
+            }
+
+            .daftar-fasilitas,
+            .daftar-spek {
+                grid-template-columns: 1fr;
+            }
+
+            .daftar-tipe {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .spek-item {
+                grid-template-columns: 120px 1fr;
+            }
+
+            .isi-footer {
+                display: block;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .bungkus {
+                width: min(1120px, calc(100% - 28px));
+            }
+
+            .bagian-atas {
+                padding: 0;
+            }
+
+            .banner-utama {
+                min-height: 580px;
+                padding: 60px 24px;
+                background-position: 60% center;
+            }
+
+            .deskripsi-utama {
+                font-size: 16px;
+            }
+
+            .banner-utama h1 {
+                font-size: clamp(36px, 10vw, 48px);
+            }
+
+            .daftar-kartu,
+            .daftar-info,
+            .daftar-tipe,
+            .daftar-galeri {
+                grid-template-columns: 1fr;
+            }
+
+            .foto-galeri:first-child {
+                grid-column: auto;
+            }
+
+            .foto-galeri img {
+                height: 220px;
+            }
+
+            .spek-item {
+                grid-template-columns: 1fr;
+                gap: 4px;
+            }
+
+            .kotak-promo {
+                padding: 20px;
+            }
+
+            .baris-tombol .tombol {
+                text-align: center;
+                flex: 1 1 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<a class="lewati-link" href="#konten">Lewati ke konten</a>
+
+<!-- NAVBAR -->
+
+<header class="kepala-web">
+    <div class="bungkus isi-kepala">
+
+        <a href="#beranda" class="logo" aria-label="PG Properti Group">
+            <span class="logo-mark">PG</span>
+            <span class="logo-teks">
+                <strong>PG Properti Group</strong>
+                <small>Property Development</small>
+            </span>
+        </a>
+
+        <nav aria-label="Navigasi utama">
+            <ul class="menu-atas" id="menu-utama">
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#informasi">Tentang</a></li>
+                <li><a href="#fasilitas">Fasilitas</a></li>
+                <li><a href="#galeri">Galeri</a></li>
+                <li><a href="#tipe">Tipe Rumah</a></li>
+                <li><a href="#lokasi">Lokasi</a></li>
+                <li><a href="#promo">Kontak</a></li>
+            </ul>
+        </nav>
+
+        <a class="tombol-kanan" href="#promo">Hubungi Kami</a>
+
+        <button
+            class="tombol-menu"
+            id="tombol-menu"
+            type="button"
+            aria-label="Buka menu navigasi"
+            aria-controls="menu-utama"
+            aria-expanded="false"
+        >
+            <span class="garis-menu"></span>
+            <span class="garis-menu"></span>
+            <span class="garis-menu"></span>
+        </button>
+
+    </div>
+</header>
+
+<main id="konten">
+
+    <!-- BERANDA -->
+
+    <section class="bagian-atas" id="beranda">
+        <div class="banner-utama">
+            <div>
+                <p class="teks-kecil">Exclusive Residence · Depok</p>
+
+                <h1>Tempat nyaman untuk cerita baru bersama keluarga.</h1>
+
+                <p class="deskripsi-utama">
+                    Selamat datang di The Blossom Depok.
+                    Hunian modern dengan desain elegan, lingkungan
+                    yang nyaman, serta fasilitas yang dirancang
+                    untuk menunjang kehidupan keluarga masa kini.
+                </p>
+
+                <div class="baris-tombol">
+                    <a class="tombol tombol-utama" href="#tipe">
+                        Lihat Pilihan Rumah
+                    </a>
+
+                    <a
+                        class="tombol tombol-kedua"
+                        href="https://wa.me/6281234567890?text=Halo%2C%20saya%20tertarik%20dengan%20Cluster%20The%20Blossom%20Depok."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Hubungi Marketing
+                    </a>
+                </div>
+
+                <p class="catatan-atas">
+                    Berlokasi di Mampang, Pancoran Mas, Kota Depok,
+                    Jawa Barat.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INFORMASI SINGKAT -->
+
+    <section class="bagian" id="informasi">
+        <div class="bungkus">
+
+            <div class="judul-bagian">
+                <h2>Mengenal The Blossom</h2>
+                <p>
+                    Lebih dari sekadar tempat tinggal,
+                    sebuah lingkungan untuk membangun kehidupan
+                    yang lebih baik bersama keluarga.
+                </p>
+            </div>
+
+            <div class="daftar-info">
+
+                <article class="kartu-info">
+                    <span>Lokasi</span>
+                    <h3>Strategis di Depok</h3>
+                    <p>
+                        Berada di kawasan Mampang, Pancoran Mas,
+                        dengan akses menuju berbagai pusat aktivitas.
+                    </p>
+                </article>
+
+                <article class="kartu-info">
+                    <span>Konsep Hunian</span>
+                    <h3>Modern Minimalis</h3>
+                    <p>
+                        Desain rumah mengutamakan fungsi ruang,
+                        kenyamanan, dan tampilan modern.
+                    </p>
+                </article>
+
+                <article class="kartu-info">
+                    <span>Lingkungan</span>
+                    <h3>Exclusive Cluster</h3>
+                    <p>
+                        Lingkungan hunian yang dirancang
+                        untuk memberikan suasana nyaman dan tertata.
+                    </p>
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FASILITAS -->
+
+    <section class="bagian" id="fasilitas">
+        <div class="bungkus">
+
+            <div class="judul-bagian">
+                <h2>Fasilitas untuk kehidupan lebih baik</h2>
+                <p>
+                    Nikmati berbagai fasilitas yang menunjang
+                    kenyamanan, aktivitas, dan keamanan keluarga.
+                </p>
+            </div>
+
+            <div class="daftar-fasilitas">
+
+                <article class="kotak-fasilitas">
+                    <h3>One Gate System</h3>
+                    <p>
+                        Akses keluar masuk cluster melalui satu
+                        gerbang utama untuk mendukung keamanan lingkungan.
+                    </p>
+                </article>
+
+                <article class="kotak-fasilitas">
+                    <h3>Keamanan 24 Jam</h3>
+                    <p>
+                        Petugas keamanan dan sistem CCTV
+                        untuk membantu menjaga lingkungan perumahan.
+                    </p>
+                </article>
+
+                <article class="kotak-fasilitas">
+                    <h3>Taman Hijau</h3>
+                    <p>
+                        Area terbuka hijau sebagai tempat bersantai
+                        dan menikmati waktu bersama keluarga.
+                    </p>
+                </article>
+
+                <article class="kotak-fasilitas">
+                    <h3>Children Playground</h3>
+                    <p>
+                        Area bermain anak yang mendukung
+                        aktivitas dan interaksi antarwarga.
+                    </p>
+                </article>
+
+                <article class="kotak-fasilitas">
+                    <h3>Jogging Track</h3>
+                    <p>
+                        Area olahraga untuk menjaga kebugaran
+                        tanpa harus pergi jauh dari rumah.
+                    </p>
+                </article>
+
+                <article class="kotak-fasilitas">
+                    <h3>Jalan Lingkungan</h3>
+                    <p>
+                        Jalan perumahan yang tertata dan nyaman
+                        untuk aktivitas kendaraan maupun pejalan kaki.
+                    </p>
+                </article>
+
+                <article class="kotak-fasilitas">
+                    <h3>Area Parkir Tamu</h3>
+                    <p>
+                        Area parkir tambahan untuk memberikan
+                        kemudahan bagi keluarga dan tamu.
+                    </p>
+                </article>
+
+                <article class="kotak-fasilitas">
+                    <h3>Jaringan Internet</h3>
+                    <p>
+                        Dukungan jaringan internet untuk kebutuhan
+                        belajar, bekerja, dan hiburan di rumah.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERI -->
+
+    <section class="bagian" id="galeri">
+        <div class="bungkus">
+
+            <div class="judul-bagian">
+                <h2>Jelajahi The Blossom</h2>
+                <p>
+                    Gambaran hunian, desain interior,
+                    dan lingkungan yang menjadi bagian
+                    dari kehidupan di The Blossom.
+                </p>
+            </div>
+
+            <div class="daftar-galeri">
+
+                <figure class="foto-galeri">
+                    <img
+                        src="lingkungan-1.jpg"
+                        alt="Tampilan lingkungan The Blossom Depok"
+                        loading="lazy"
+                    >
+                    <figcaption>Lingkungan Cluster</figcaption>
+                </figure>
+
+                <figure class="foto-galeri">
+                    <img
+                        src="interior-1.jpg"
+                        alt="Interior rumah modern"
+                        loading="lazy"
+                    >
+                    <figcaption>Interior Modern</figcaption>
+                </figure>
+
+                <figure class="foto-galeri">
+                    <img
+                        src="taman-1.jpg"
+                        alt="Taman hijau perumahan"
+                        loading="lazy"
+                    >
+                    <figcaption>Area Taman</figcaption>
+                </figure>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TIPE RUMAH -->
+
+    <section class="bagian" id="tipe">
+        <div class="bungkus">
+
+            <div class="judul-bagian">
+                <h2>Temukan rumah impianmu</h2>
+                <p>
+                    Pilihan tipe rumah dengan desain dan ukuran
+                    yang dapat disesuaikan dengan kebutuhan keluarga.
+                </p>
+            </div>
+
+            <div class="daftar-tipe">
+
+                <article class="kartu-tipe">
+                    <img
+                        class="foto-tipe"
+                        src="tipe-36.jpg"
+                        alt="Rumah The Blossom Tipe 36"
+                        loading="lazy"
+                    >
+
+                    <div class="isi-tipe">
+                        <h3>Blossom 36</h3>
+                        <p class="ukuran-tipe">
+                            Tanah 72 m² · Bangunan 36 m²
+                        </p>
+
+                        <p class="harga-tipe">Rp 450 juta</p>
+
+                        <p class="detail-tipe">
+                            2 Kamar Tidur<br>
+                            1 Kamar Mandi<br>
+                            1 Ruang Keluarga<br>
+                            1 Carport
+                        </p>
+
+                        <span class="status-tipe">Ready Stock</span>
+                    </div>
+                </article>
+
+                <article class="kartu-tipe">
+                    <img
+                        class="foto-tipe"
+                        src="tipe-45.jpg"
+                        alt="Rumah The Blossom Tipe 45"
+                        loading="lazy"
+                    >
+
+                    <div class="isi-tipe">
+                        <h3>Blossom 45</h3>
+                        <p class="ukuran-tipe">
+                            Tanah 90 m² · Bangunan 45 m²
+                        </p>
+
+                        <p class="harga-tipe">Rp 575 juta</p>
+
+                        <p class="detail-tipe">
+                            2 Kamar Tidur<br>
+                            1 Kamar Mandi<br>
+                            1 Ruang Keluarga<br>
+                            1 Carport
+                        </p>
+
+                        <span class="status-tipe">Ready Stock</span>
+                    </div>
+                </article>
+
+                <article class="kartu-tipe">
+                    <img
+                        class="foto-tipe"
+                        src="tipe-60.jpg"
+                        alt="Rumah The Blossom Tipe 60"
+                        loading="lazy"
+                    >
+
+                    <div class="isi-tipe">
+                        <h3>Blossom 60</h3>
+                        <p class="ukuran-tipe">
+                            Tanah 120 m² · Bangunan 60 m²
+                        </p>
+
+                        <p class="harga-tipe">Rp 750 juta</p>
+
+                        <p class="detail-tipe">
+                            3 Kamar Tidur<br>
+                            2 Kamar Mandi<br>
+                            1 Ruang Keluarga<br>
+                            2 Carport
+                        </p>
+
+                        <span class="status-tipe">Ready Stock</span>
+                    </div>
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- KEUNGGULAN -->
+
+    <section class="bagian" id="keunggulan">
+        <div class="bungkus">
+
+            <div class="judul-bagian">
+                <h2>Mengapa memilih The Blossom?</h2>
+                <p>
+                    Hunian yang dirancang untuk mendukung
+                    kebutuhan keluarga masa kini.
+                </p>
+            </div>
+
+            <div class="daftar-kartu">
+
+                <article class="kartu-item">
+                    <h3>Desain Modern</h3>
+                    <p>
+                        Tampilan rumah minimalis dengan
+                        pemanfaatan ruang yang lebih optimal.
+                    </p>
+                </article>
+
+                <article class="kartu-item">
+                    <h3>Lingkungan Nyaman</h3>
+                    <p>
+                        Kawasan hunian dengan ruang terbuka
+                        dan fasilitas penunjang keluarga.
+                    </p>
+                </article>
+
+                <article class="kartu-item">
+                    <h3>Keamanan Terjaga</h3>
+                    <p>
+                        One gate system dan CCTV untuk
+                        mendukung keamanan lingkungan.
+                    </p>
+                </article>
+
+                <article class="kartu-item">
+                    <h3>Lokasi Strategis</h3>
+                    <p>
+                        Berada di kawasan Mampang dengan
+                        akses menuju pusat aktivitas Depok.
+                    </p>
+                </article>
+
+                <article class="kartu-item">
+                    <h3>Pilihan Tipe Rumah</h3>
+                    <p>
+                        Beragam ukuran rumah yang dapat
+                        disesuaikan dengan kebutuhan keluarga.
+                    </p>
+                </article>
+
+                <article class="kartu-item">
+                    <h3>Investasi Properti</h3>
+                    <p>
+                        Properti hunian yang dapat menjadi
+                        bagian dari perencanaan jangka panjang.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SPESIFIKASI -->
+
+    <section class="bagian" id="spesifikasi">
+        <div class="bungkus">
+
+            <div class="judul-bagian">
+                <h2>Spesifikasi bangunan</h2>
+                <p>
+                    Material dan spesifikasi bangunan dirancang
+                    untuk memberikan kenyamanan serta ketahanan
+                    dalam penggunaan sehari-hari.
+                </p>
+            </div>
+
+            <dl class="daftar-spek">
+
+                <div class="spek-item">
+                    <dt>Struktur</dt>
+                    <dd>Beton bertulang dengan pondasi batu kali dan foot plate.</dd>
+                </div>
+
+                <div class="spek-item">
+                    <dt>Dinding</dt>
+                    <dd>Bata ringan dengan finishing plester dan acian.</dd>
+                </div>
+
+                <div class="spek-item">
+                    <dt>Atap</dt>
+                    <dd>Genteng beton dengan rangka baja ringan.</dd>
+                </div>
+
+                <div class="spek-item">
+                    <dt>Lantai</dt>
+                    <dd>Granite tile 60 × 60 cm pada ruang utama.</dd>
+                </div>
+
+                <div class="spek-item">
+                    <dt>Plafon</dt>
+                    <dd>Gypsum board dengan rangka hollow galvanis.</dd>
+                </div>
+
+                <div class="spek-item">
+                    <dt>Kusen</dt>
+                    <dd>Aluminium dengan finishing warna natural.</dd>
+                </div>
+
+                <div class="spek-item">
+                    <dt>Pintu Utama</dt>
+                    <dd>Pintu engineering wood dengan finishing premium.</dd>
+                </div>
+
+                <div class="spek-item">
+                    <dt>Sanitasi</dt>
+                    <dd>Closet duduk, shower, dan perlengkapan kamar mandi.</dd>
+                </div>
+
+                <div class="spek-item">
+                    <dt>Listrik</dt>
+                    <dd>1.300 VA untuk Tipe 36 dan 2.200 VA untuk Tipe 45 dan 60.</dd>
+                </div>
+
+                <div class="spek-item">
+                    <dt>Air</dt>
+                    <dd>Sistem air bersih dengan pompa dan tangki air.</dd>
+                </div>
+
+                <div class="spek-item">
+                    <dt>Carport</dt>
+                    <dd>Finishing lantai beton dengan area parkir kendaraan.</dd>
+                </div>
+
+                <div class="spek-item">
+                    <dt>Internet</dt>
+                    <dd>Jaringan internet fiber optik.</dd>
+                </div>
+
+            </dl>
+        </div>
+    </section>
+
+    <!-- LOKASI -->
+
+    <section class="bagian" id="lokasi">
+        <div class="bungkus lokasi">
+
+            <div>
+                <iframe
+                    class="peta-lokasi"
+                    title="Peta lokasi The Blossom Depok"
+                    src="https://maps.google.com/maps?q=Cluster%20The%20Blossom%20Depok%2C%20Mampang&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen
+                ></iframe>
+            </div>
+
+            <div class="lokasi-teks">
+                <p class="teks-kecil">Lokasi Strategis</p>
+
+                <h2>Berada di kawasan berkembang Kota Depok</h2>
+
+                <p>
+                    Cluster The Blossom berlokasi di kawasan
+                    Mampang, Pancoran Mas, Depok. Lokasinya
+                    memberikan kemudahan untuk menjangkau
+                    berbagai fasilitas umum dan pusat aktivitas.
+                </p>
+
+                <p>
+                    Beberapa fasilitas di sekitar kawasan:
+                </p>
+
+                <ul>
+                    <li>Stasiun Depok Baru</li>
+                    <li>ITC Depok</li>
+                    <li>Depok Town Center</li>
+                    <li>Rumah sakit dan klinik</li>
+                    <li>Sekolah dan perguruan tinggi</li>
+                    <li>Pusat perbelanjaan dan pasar tradisional</li>
+                </ul>
+
+                <a
+                    class="tombol tombol-utama"
+                    href="https://www.google.com/maps/search/?api=1&query=Cluster+The+Blossom+Depok"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Lihat Petunjuk Arah
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FAQ -->
+
+    <section class="bagian" id="pertanyaan">
+        <div class="bungkus">
+
+            <div class="judul-bagian">
+                <h2>Pertanyaan yang sering diajukan</h2>
+                <p>
+                    Informasi seputar pembelian rumah
+                    di Cluster The Blossom Depok.
+                </p>
+            </div>
+
+            <div class="daftar-faq">
+
+                <article class="faq-item">
+                    <h3>Berapa harga rumah di The Blossom Depok?</h3>
+                    <p>
+                        Harga rumah dimulai dari Rp450 juta
+                        untuk Tipe Blossom 36. Tersedia juga
+                        pilihan Tipe 45 dan Tipe 60 dengan
+                        harga yang berbeda.
+                    </p>
+                </article>
+
+                <article class="faq-item">
+                    <h3>Apakah tersedia pembayaran melalui KPR?</h3>
+                    <p>
+                        Ya, pembelian rumah dapat dilakukan
+                        melalui fasilitas Kredit Pemilikan Rumah
+                        (KPR) sesuai persyaratan dan persetujuan bank.
+                    </p>
+                </article>
+
+                <article class="faq-item">
+                    <h3>Berapa biaya booking fee?</h3>
+                    <p>
+                        Booking fee sebesar Rp5.000.000
+                        untuk mengamankan pilihan unit.
+                    </p>
+                </article>
+
+                <article class="faq-item">
+                    <h3>Apakah pembeli bisa melakukan survei lokasi?</h3>
+                    <p>
+                        Tentu. Calon pembeli dapat menghubungi
+                        tim marketing untuk mengatur jadwal
+                        kunjungan dan melihat unit secara langsung.
+                    </p>
+                </article>
+
+                <article class="faq-item">
+                    <h3>Apakah rumah sudah dilengkapi sertifikat?</h3>
+                    <p>
+                        Setiap unit memiliki dokumen legalitas
+                        sesuai ketentuan. Informasi status sertifikat
+                        dan proses balik nama dapat diperoleh
+                        melalui tim marketing.
+                    </p>
+                </article>
+
+                <article class="faq-item">
+                    <h3>Apakah harga sudah termasuk biaya lainnya?</h3>
+                    <p>
+                        Harga belum termasuk biaya AJB, BPHTB,
+                        notaris, dan biaya administrasi KPR.
+                        Rincian biaya dapat ditanyakan kepada marketing.
+                    </p>
+                </article>
+
+                <article class="faq-item">
+                    <h3>Apakah tersedia promo pembelian?</h3>
+                    <p>
+                        Tersedia program promo khusus untuk
+                        periode pembelian tertentu. Hubungi
+                        marketing untuk mengetahui detailnya.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PROMO DAN KONTAK -->
+
+    <section class="bagian" id="promo">
+        <div class="bungkus">
+
+            <div class="kotak-promo">
+
+                <div>
+                    <p class="teks-kecil">Special Year End Promo</p>
+
+                    <h2>
+                        Wujudkan rumah impian dengan penawaran spesial!
+                    </h2>
+
+                    <p>
+                        Nikmati potongan harga hingga Rp25 juta
+                        untuk pembelian unit tertentu.
+                        Dapatkan juga bonus biaya administrasi
+                        dan hadiah menarik selama periode promo.
+                    </p>
+
+                    <a
+                        class="tombol tombol-utama"
+                        href="https://wa.me/62895428236890?text=Halo%2C%20saya%20ingin%20bertanya%20tentang%20promo%20The%20Blossom%20Depok."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Tanya Promo Sekarang
+                    </a>
+                </div>
+
+                <div class="detail-kantor">
+
+                    <h3>Marketing Gallery</h3>
+
+                    <p>
+                        Cluster The Blossom Depok<br>
+                        Mampang, Pancoran Mas,<br>
+                        Depok, Jawa Barat.
+                    </p>
+
+                    <p>
+                        Senin - Sabtu: 09.00 - 17.00<br>
+                        Minggu: 09.00 - 15.00
+                    </p>
+
+                    <p>
+                        WhatsApp / Telepon:<br>
+                        <a href="tel:+62895428236890">
+                            0895-4282-36890
+                        </a>
+                    </p>
+
+                    <p>
+                        Email:<br>
+                        <a href="mailto:marketing@pgproperti.example">
+                            marketing@pgproperti.example
+                        </a>
+                    </p>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="bawah-web">
+    <div class="bungkus isi-footer">
+
+        <div>
+            <strong>PG Properti Group</strong>
+            <p>Cluster The Blossom Depok.</p>
+            <p>Hunian nyaman, kehidupan lebih baik.</p>
+        </div>
+
+        <div>
+            <p>© 2026 PG Properti Group.</p>
+            <p>Informasi pada website ini merupakan konten latihan.</p>
+        </div>
+
+    </div>
+</footer>
+
+<!-- JAVASCRIPT NAVBAR -->
+
+<script>
+    const tombolMenu = document.getElementById("tombol-menu");
+    const menuUtama = document.getElementById("menu-utama");
+
+    function tutupMenu() {
+        tombolMenu.setAttribute("aria-expanded", "false");
+        tombolMenu.setAttribute("aria-label", "Buka menu navigasi");
+        menuUtama.classList.remove("aktif");
+    }
+
+    tombolMenu.addEventListener("click", () => {
+        const sedangTerbuka =
+            tombolMenu.getAttribute("aria-expanded") === "true";
+
+        tombolMenu.setAttribute(
+            "aria-expanded",
+            String(!sedangTerbuka)
+        );
+
+        tombolMenu.setAttribute(
+            "aria-label",
+            sedangTerbuka
+                ? "Buka menu navigasi"
+                : "Tutup menu navigasi"
+        );
+
+        menuUtama.classList.toggle("aktif", !sedangTerbuka);
+    });
+
+    menuUtama.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", tutupMenu);
+    });
+
+    document.addEventListener("click", event => {
+        if (
+            !menuUtama.contains(event.target) &&
+            !tombolMenu.contains(event.target)
+        ) {
+            tutupMenu();
+        }
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            tutupMenu();
+            tombolMenu.focus();
+        }
+    });
+
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 760) {
+            tutupMenu();
+        }
+    });
+</script>
+
+</body>
+</html>
